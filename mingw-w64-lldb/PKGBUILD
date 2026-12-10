@@ -17,7 +17,7 @@ msys2_references=(
   "cpe: cpe:/a:llvm:llvm"
 )
 arch=(any)
-mingw_arch=('mingw64' 'ucrt64' 'clang64' 'clangarm64')
+mingw_arch=('ucrt64')
 license=("spdx:Apache-2.0 WITH LLVM-exception")
 groups=($( (( _clangprefix )) && echo "${MINGW_PACKAGE_PREFIX}-toolchain"))
 depends=("${MINGW_PACKAGE_PREFIX}-cc-libs"
@@ -32,6 +32,7 @@ makedepends=("${MINGW_PACKAGE_PREFIX}-cc"
              "${MINGW_PACKAGE_PREFIX}-ninja"
              "${MINGW_PACKAGE_PREFIX}-clang-tools-extra"
              "${MINGW_PACKAGE_PREFIX}-llvm"
+             "${MINGW_PACKAGE_PREFIX}-clang"
              "${MINGW_PACKAGE_PREFIX}-python"
              "${MINGW_PACKAGE_PREFIX}-swig")
 _url=https://github.com/llvm/llvm-project/releases/download/llvmorg-${_pkgver}
@@ -82,6 +83,8 @@ build() {
     -DPython3_EXECUTABLE=${MINGW_PREFIX}/bin/python.exe \
     -Wno-author \
     -DLLDB_ENABLE_SWIG=ON \
+    -DCMAKE_C_COMPILER=clang \
+    -DCMAKE_CXX_COMPILER=clang++ \
     "${_extra_config[@]}" \
     -S ${_pkgfn}/${_realname} \
     -B build-${MSYSTEM}
