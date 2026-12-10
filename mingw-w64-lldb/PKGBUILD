@@ -33,6 +33,7 @@ makedepends=("${MINGW_PACKAGE_PREFIX}-cc"
              "${MINGW_PACKAGE_PREFIX}-clang-tools-extra"
              "${MINGW_PACKAGE_PREFIX}-llvm"
              "${MINGW_PACKAGE_PREFIX}-clang"
+             "${MINGW_PACKAGE_PREFIX}-lld"
              "${MINGW_PACKAGE_PREFIX}-python"
              "${MINGW_PACKAGE_PREFIX}-swig")
 _url=https://github.com/llvm/llvm-project/releases/download/llvmorg-${_pkgver}
@@ -85,7 +86,7 @@ build() {
     -DLLDB_ENABLE_SWIG=ON \
     -DCMAKE_C_COMPILER=clang \
     -DCMAKE_CXX_COMPILER=clang++ \
-    -DCMAKE_LINKER_TYPE=lld \
+    -DCMAKE_LINKER_TYPE=LLD \
     "${_extra_config[@]}" \
     -S ${_pkgfn}/${_realname} \
     -B build-${MSYSTEM}
