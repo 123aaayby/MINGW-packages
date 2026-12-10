@@ -85,6 +85,7 @@ build() {
     -DLLDB_ENABLE_SWIG=ON \
     -DCMAKE_C_COMPILER=clang \
     -DCMAKE_CXX_COMPILER=clang++ \
+    -DCMAKE_LINKER_TYPE=lld \
     "${_extra_config[@]}" \
     -S ${_pkgfn}/${_realname} \
     -B build-${MSYSTEM}
