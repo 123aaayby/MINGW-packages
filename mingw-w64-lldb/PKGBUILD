@@ -67,12 +67,6 @@ build() {
     _extra_config+=("-DCMAKE_BUILD_TYPE=Debug")
   fi
 
-  if (( _clangprefix )); then
-    _extra_config+=("-DLLDB_ENABLE_SWIG=ON")
-  else
-    _extra_config+=("-DLLDB_ENABLE_SWIG=OFF")
-  fi
-
   MSYS2_ARG_CONV_EXCL="-DCMAKE_INSTALL_PREFIX=" \
   ${MINGW_PREFIX}/bin/cmake \
     -GNinja \
@@ -87,6 +81,7 @@ build() {
     -DLLDB_INCLUDE_TESTS=OFF \
     -DPython3_EXECUTABLE=${MINGW_PREFIX}/bin/python.exe \
     -Wno-author \
+    -DLLDB_ENABLE_SWIG=ON \
     "${_extra_config[@]}" \
     -S ${_pkgfn}/${_realname} \
     -B build-${MSYSTEM}
